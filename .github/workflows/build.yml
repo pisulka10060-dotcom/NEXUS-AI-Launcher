@@ -35,11 +35,14 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip NEXUS_AI_Launcher_Source_v2.zip -d source
+          rm -rf source
+          mkdir -p source
+          unzip -q NEXUS_AI_Launcher_Source_v2.zip -d source
 
       - name: Build APK
         run: |
-          PROJECT_DIR=$(find source -name "build.gradle" -path "*/app/build.gradle" | head -n 1 | xargs dirname | xargs dirname)
+          APP_GRADLE=$(find source -path "*/app/build.gradle" | head -n 1 | tr -d '\r\n')
+          PROJECT_DIR=$(dirname "$(dirname "$APP_GRADLE")")
           echo "Found project dir: $PROJECT_DIR"
           cd "$PROJECT_DIR"
           gradle assembleDebug
