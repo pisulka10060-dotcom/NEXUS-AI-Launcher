@@ -36,7 +36,6 @@ jobs:
       - name: Extract project
         run: |
           unzip NEXUS_AI_Launcher_Source_v2.zip -d source
-          cd source/NexusAILauncher
 
       - name: Build APK
         run: |
