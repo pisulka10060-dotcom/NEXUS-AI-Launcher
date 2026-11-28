@@ -39,6 +39,8 @@ jobs:
 
       - name: Build APK
         run: |
+          ls -la
+          ls -la source
           cd source/NexusAILauncher
           gradle assembleDebug
 
