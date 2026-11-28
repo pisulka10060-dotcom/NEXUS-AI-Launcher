@@ -39,13 +39,13 @@ jobs:
 
       - name: Build APK
         run: |
-          ls -la
-          ls -la source
-          cd source/NexusAILauncher
+          PROJECT_DIR=$(find source -name "build.gradle" -path "*/app/build.gradle" | head -n 1 | xargs dirname | xargs dirname)
+          echo "Found project dir: $PROJECT_DIR"
+          cd "$PROJECT_DIR"
           gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NEXUS-AI-Launcher
-          path: source/NexusAILauncher/app/build/outputs/apk/debug/app-debug.apk
+          path: source/**/app/build/outputs/apk/debug/app-debug.apk
